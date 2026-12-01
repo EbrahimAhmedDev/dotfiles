@@ -39,3 +39,4 @@ close_on_escape = true
 confirm_forget = true
 tray_click = "menu"
 tray_icon = "logo"
+secret_agent = true
