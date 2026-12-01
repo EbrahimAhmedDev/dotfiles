@@ -47,12 +47,12 @@ sudo dnf -y copr enable sdegler/hyprland
 sudo dnf -y copr enable erikreider/swayosd
 
 say "installing Fedora packages"
-grep -vE '^\s*(#|$)' "$dot/packages/fedora.txt" > /tmp/fedora-packages.txt
-sudo dnf -y install - < /tmp/fedora-packages.txt
+mapfile -t fedora_pkgs < <(grep -vE '^\s*(#|$)' "$dot/packages/fedora.txt")
+sudo dnf -y install "${fedora_pkgs[@]}"
 
 say "installing Hyprland stack from COPR"
-grep -vE '^\s*(#|$)' "$dot/packages/hyprland-copr.txt" > /tmp/hyprland-packages.txt
-sudo dnf -y --setopt=install_weak_deps=False install - < /tmp/hyprland-packages.txt
+mapfile -t hypr_pkgs < <(grep -vE '^\s*(#|$)' "$dot/packages/hyprland-copr.txt")
+sudo dnf -y --setopt=install_weak_deps=False install "${hypr_pkgs[@]}"
 
 say "bootstrapping pipx / waypaper"
 export PATH="$home/.local/bin:$PATH"
@@ -119,9 +119,11 @@ for name in "${packages[@]}"; do
         fi
     done
 
-    # same for home-level dotfiles
+    # same for home-level dotfiles (never the ~/.config directory itself)
     for item in "$pkg"/.[!.]*; do
         [ -e "$item" ] || continue
+        [ "$(basename "$item")" = ".config" ] && continue
+        [ -f "$item" ] || [ -L "$item" ] || continue
         target="$home/$(basename "$item")"
         if [ -e "$target" ] && [ ! -L "$target" ]; then
             mv "$target" "$backup/"

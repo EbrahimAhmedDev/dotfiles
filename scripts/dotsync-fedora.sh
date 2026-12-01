@@ -16,6 +16,13 @@ mkdir -p "$stow" "$dot/packages"
 # packages we do not manage on Fedora
 skip=(zsh gtk-3.0 gtk-4.0 fontconfig xsettingsd nwg-look nwg-displays
       kwinrc nmrs user-dirs.dirs system)
+in_skip() {
+    local item
+    for item in "${skip[@]}"; do
+        [ "$item" = "$1" ] && return 0
+    done
+    return 1
+}
 
 link() { stow -d "$stow" -t "$HOME" "$1"; }
 
@@ -33,7 +40,7 @@ for item in "$cfg"/*; do
     name="$(basename "$item")"
     [ -L "$item" ] && continue                  # already managed by stow
     [ -e "$stow/$name" ] && continue            # a stow package already exists
-    (( ${skip[(I)$name]} )) && continue         # excluded on Fedora
+    in_skip "$name" && continue                # excluded on Fedora
     printf "stow '%s'? [y/N] " "$name"
     read -r ans
     [ "$ans" = "y" ] || continue
@@ -52,7 +59,7 @@ done
 echo "== repo packages not linked yet"
 for pkg in "$stow"/*/; do
     pkg="$(basename "$pkg")"
-    (( ${skip[(I)$pkg]} )) && continue
+    in_skip "$pkg" && continue
     if [ ! -e "$cfg/$pkg" ]; then
         link "$pkg"
         echo "linked: $pkg"

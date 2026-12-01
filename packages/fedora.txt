@@ -25,10 +25,14 @@ network-manager-applet
 NetworkManager-tui
 udiskie
 inotify-tools
+xorg-x11-server-Xwayland
+xdg-desktop-portal
+xdg-desktop-portal-gtk
 
 # screenshots, clipboard, OCR
 grim
 slurp
+wf-recorder
 wl-clipboard
 cliphist
 tesseract

@@ -1,5 +1,7 @@
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
+    -- Notification daemon used by waybar's notification module.
+    hl.exec_cmd([[sh -c 'pgrep -x swaync >/dev/null || swaync']])
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("systemctl --user start xsettingsd.service")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
