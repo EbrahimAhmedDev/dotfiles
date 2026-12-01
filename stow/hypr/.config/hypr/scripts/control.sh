@@ -24,7 +24,7 @@ EOF
 scripts="$HOME/.config/hypr/scripts"
 
 case "$choice" in
-    *Network*)      exec nm-connection-editor ;;
+    *Network*)      exec nmrs-gui ;;
     *Bluetooth*)    exec blueman-manager ;;
     *Audio*)        exec pavucontrol ;;
     *Profile*)      exec "$HOME/.config/waybar/custom_modules/power-picker.sh" ;;

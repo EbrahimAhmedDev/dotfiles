@@ -20,11 +20,11 @@ say() { printf '\n== %s\n' "$*"; }
 
 # Packages linked on Fedora. Deliberately excluded:
 #   gtk-3.0, gtk-4.0, fontconfig, xsettingsd, nwg-look -> keep Fedora/KDE settings
-#   kwinrc, nmrs, nwg-displays, user-dirs.dirs          -> KDE-only / unavailable
+#   kwinrc, nwg-displays, user-dirs.dirs               -> KDE-only / unavailable
 #   zsh                                                -> existing ~/.zshrc is kept
 #   starship                                           -> existing ~/.config/starship.toml is kept
 packages=(
-    hypr waybar rofi swaync wlogout wob mako clipse
+    hypr waybar rofi swaync wlogout wob mako clipse nmrs
     ghostty micro pavucontrol.ini qt6ct waypaper swayosd
 )
 
@@ -71,6 +71,15 @@ if ! command -v clipse >/dev/null 2>&1; then
     git clone --depth 1 --branch v1.2.1 https://github.com/savedra1/clipse "$tmp/clipse"
     (cd "$tmp/clipse" && go build -o clipse .)
     install -Dm755 "$tmp/clipse/clipse" "$home/.local/bin/clipse"
+    rm -rf "$tmp"
+fi
+
+say "nmrs-gui (NetworkManager app)"
+if ! command -v nmrs-gui >/dev/null 2>&1; then
+    tmp="$(mktemp -d)"
+    curl -fsSL -o "$tmp/nmrs-gui.rpm" \
+        https://github.com/freedesktop-rs/nmrs-gui/releases/download/v2.3.0/nmrs-gui-2.3.0-1.x86_64.rpm
+    sudo dnf -y --nogpgcheck install "$tmp/nmrs-gui.rpm"
     rm -rf "$tmp"
 fi
 
