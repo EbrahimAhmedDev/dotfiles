@@ -2,6 +2,8 @@
 
 إعدادات لينكس (Arch) لسطح مكتب Hyprland، مُدارّة بـ [GNU stow](https://www.gnu.org/software/stow/) ومحفوظة احتياطياً على GitHub.
 
+> **فرع `fedora`:** ده فرع مهيّأ لـ **Fedora 45 KDE** على نفس الجهاز. Hyprland نفسه جاي من COPR `sdegler/hyprland`، وشاشة الدخول هي بتاعة فيدورا (plasmalogin) مش SDDM، وإعدادات KDE وGTK مش مُدارة من الريبو. على الفرع ده استخدم `scripts/install-fedora.sh` بدل `scripts/install.sh`، والـ `main` بيفضل نسخة Arch.
+
 الفكرة كلها بتيجي في سطر واحد: **ملفات الإعدادات الحقيقية عايشة جوه الريبو ده، وفولدر الـ home عندك مجرد لينكات بيشاور عليه.** تعدّل مرة واحدة، تحفظ احتياطي بأمر واحد، وترجّع كل حاجة على أي جهاز بسكربت واحد.
 
 🌍 **اللغة:** [العربية](README.md) • [English](README.en.md)
@@ -15,7 +17,7 @@
 | نزّلت برنامج جديد / ضفت إعدادات جديدة | `dotsync` |
 | عدّلت ملف موجود أصلاً في الريبو | `dotgit` |
 | غيرت حاجة **في النظام بره البيت** (مثلاً إعدادات SDDM) | `sync.sh` ثم `dotgit` |
-| جهاز جديد خالص | `git clone` + `./scripts/install.sh` (شوف [تجهيز جهاز جديد](#تجهيز-جهاز-جديد)) |
+| جهاز جديد خالص | `git clone` + `./scripts/install-fedora.sh` على Fedora (أو `install.sh` على Arch) — شوف [تجهيز جهاز جديد](#تجهيز-جهاز-جديد) |
 
 ```sh
 git clone https://github.com/EbrahimAhmedDev/dotfiles.git ~/dotfiles

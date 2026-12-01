@@ -597,7 +597,8 @@ def main():
     generate_ghostty(c, p, config)
     generate_gtk(c, config)
     generate_hypr(c, config)
-    generate_kdeglobals(c, p, config)
+    # Fedora: keep KDE's own colours untouched (KDE files are not managed here).
+    # generate_kdeglobals(c, p, config)
     generate_qt6ct(c, p, config)
     generate_starship(c, config)
     generate_clipse(c, config)

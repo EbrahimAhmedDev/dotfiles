@@ -44,7 +44,7 @@ EXEC_DESCS = [
     (r"hyprpicker", "Color picker (copies the color)"),
     (r"screenshot-edit\.sh", "Select area -> annotate (Satty)"),
     (r"screenshot\.sh", "Full screenshot"),
-    (r"^kooha$", "Start / stop screen recording (Kooha)"),
+    (r"^spectacle", "Start / stop screen recording (Spectacle)"),
     (r"osd\.sh vol-", "Change volume (OSD + click sound)"),
     (r"osd\.sh mute", "Mute / unmute audio"),
     (r"osd\.sh mic-mute", "Mute / unmute microphone"),
@@ -52,7 +52,6 @@ EXEC_DESCS = [
     (r"playerctl play-pause", "Media play / pause"),
     (r"playerctl next", "Media next track"),
     (r"playerctl previous", "Media previous track"),
-    (r"hyprmod", "Hyprmod quick launcher"),
 ]
 
 def exec_desc(cmd):

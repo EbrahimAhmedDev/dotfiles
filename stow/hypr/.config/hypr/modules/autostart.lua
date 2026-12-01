@@ -10,7 +10,8 @@ hl.on("hyprland.start", function()
     -- Media: lets waybar's mpris module follow the active player (single daemon)
     hl.exec_cmd([[sh -c 'pgrep -x playerctld >/dev/null || playerctld']])
 
-    -- Wallpaper: waypaper starts its own daemon and restores the last wallpaper
+    -- Wallpaper: hyprpaper is the backend on Fedora; waypaper restores the last one
+    hl.exec_cmd("hyprpaper")
     hl.exec_cmd([[sh -c "sleep 1; waypaper --restore"]])
 
     -- If the user selected Glass Amber, re-derive it from the wallpaper at login.

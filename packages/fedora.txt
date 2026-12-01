@@ -1,0 +1,69 @@
+# Fedora 45 packages (official repositories).
+# Installed by scripts/install-fedora.sh. Keep one package per line,
+# comments and blank lines are ignored.
+
+# stow
+stow
+
+# bars, launchers, notifications, lock/logout
+waybar
+rofi
+SwayNotificationCenter
+mako
+wlogout
+wob
+
+# desktop integration
+qt6ct
+qt5-qtwayland
+xsettingsd
+playerctl
+pavucontrol
+brightnessctl
+blueman
+network-manager-applet
+NetworkManager-tui
+udiskie
+inotify-tools
+
+# screenshots, clipboard, OCR
+grim
+slurp
+wl-clipboard
+cliphist
+tesseract
+tesseract-langpack-ara
+tesseract-langpack-eng
+satty
+
+# CLI tools used by the keybinds / menus
+jq
+socat
+micro
+btop
+htop
+fastfetch
+tldr
+unrar
+
+# shell helpers (kept for the existing ~/.zshrc)
+zsh-autosuggestions
+zsh-syntax-highlighting
+
+# python bits used by the theme scripts and waypaper
+python3-gobject
+python3-pillow
+python3-imageio
+python3-platformdirs
+pipx
+
+# themes / fonts
+papirus-icon-theme
+breeze-icon-theme
+breeze-gtk
+google-noto-sans-arabic-fonts
+google-noto-sans-cjk-fonts
+
+# screen recording / KDE apps used by the config
+spectacle
+korganizer

@@ -24,13 +24,13 @@ EOF
 scripts="$HOME/.config/hypr/scripts"
 
 case "$choice" in
-    *Network*)      exec nmrs-gui ;;
+    *Network*)      exec nm-connection-editor ;;
     *Bluetooth*)    exec blueman-manager ;;
     *Audio*)        exec pavucontrol ;;
     *Profile*)      exec "$HOME/.config/waybar/custom_modules/power-picker.sh" ;;
     *Theme*)        exec "$scripts/theme.sh" ;;
     *Wallpaper*)    exec waypaper ;;
-    *Update*)       exec ghostty -e "$HOME/dotfiles/scripts/dotupdate.sh" ;;
+    *Update*)       exec ghostty -e "$HOME/dotfiles/scripts/dotupdate-fedora.sh" ;;
     *Apps*)         exec "$HOME/.config/hypr/scripts/default-apps.sh" ;;
     *Night*)        exec "$scripts/nightlight.sh" ;;
     *Clipboard*)    exec ghostty --class=com.clipse.tui --gtk-single-instance=false -e clipse ;;

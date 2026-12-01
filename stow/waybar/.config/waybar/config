@@ -114,7 +114,7 @@
                 "today": "<span color='#75f1fa'><b>{}</b></span>"
             }
         },
-        "on-click": "thunderbird -calendar"
+        "on-click": "korganizer"
     },
     "pulseaudio": {
         "format": "{volume}% {icon}",

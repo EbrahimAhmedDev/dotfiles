@@ -8,7 +8,7 @@ local osd = scripts .. "osd.sh"
 -- Apps
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("pgrep -x ghostty >/dev/null && ghostty +new-window || ghostty"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox --new-window"))
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("spotify"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("flatpak run com.spotify.Client"))
 hl.bind(secondMod .. " + F", hl.dsp.exec_cmd("dolphin --new-window"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("rofi -show drun -show-icons")) -- App launcher
 hl.bind(secondMod .. " + S", hl.dsp.exec_cmd("rofi -show run"))
@@ -104,9 +104,8 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Print: area (Satty) | Shift+Print: full screen | Super+Print: recording
 hl.bind("Print", hl.dsp.exec_cmd(scripts .. "screenshot-edit.sh"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(scripts .. "screenshot.sh full"))
-hl.bind("SUPER + Print", hl.dsp.exec_cmd("kooha"))
+hl.bind("SUPER + Print", hl.dsp.exec_cmd("spectacle -R s"))
 
 -- Utilities
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(scripts .. "keybinds.sh")) -- keybinds cheat sheet
 hl.bind(secondMod .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
-hl.bind("XF86Tools", hl.dsp.exec_cmd("hyprmod")) -- Fn + F9

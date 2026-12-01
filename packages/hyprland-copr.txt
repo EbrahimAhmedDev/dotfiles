@@ -1,0 +1,20 @@
+# Hyprland stack — Fedora 45.
+# Fedora does not ship Hyprland in its own repositories, so these come from
+# two COPR projects (enabled by scripts/install-fedora.sh):
+#   sdegler/hyprland   (Hyprland 0.57.x, same series as Arch)
+#   erikreider/swayosd (SwayOSD 0.3.x)
+
+# COPR sdegler/hyprland
+hyprland
+hyprlock
+hypridle
+hyprpaper
+hyprpicker
+hyprpolkitagent
+hyprsunset
+hyprland-guiutils
+xdg-desktop-portal-hyprland
+satty
+
+# COPR erikreider/swayosd
+swayosd
