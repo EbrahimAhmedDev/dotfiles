@@ -22,9 +22,10 @@ say() { printf '\n== %s\n' "$*"; }
 #   gtk-3.0, gtk-4.0, fontconfig, xsettingsd, nwg-look -> keep Fedora/KDE settings
 #   kwinrc, nmrs, nwg-displays, user-dirs.dirs          -> KDE-only / unavailable
 #   zsh                                                -> existing ~/.zshrc is kept
+#   starship                                           -> existing ~/.config/starship.toml is kept
 packages=(
     hypr waybar rofi swaync wlogout wob mako clipse
-    ghostty starship micro pavucontrol.ini qt6ct waypaper swayosd
+    ghostty micro pavucontrol.ini qt6ct waypaper swayosd
 )
 
 say "checking sudo"

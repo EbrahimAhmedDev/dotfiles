@@ -600,7 +600,8 @@ def main():
     # Fedora: keep KDE's own colours untouched (KDE files are not managed here).
     # generate_kdeglobals(c, p, config)
     generate_qt6ct(c, p, config)
-    generate_starship(c, config)
+    # Fedora: starship.toml is left exactly as the user configured it.
+    # generate_starship(c, config)
     generate_clipse(c, config)
     generate_mako(c, config)
     print("theme files generated for " + os.path.basename(theme_dir))

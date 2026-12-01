@@ -15,7 +15,7 @@ mkdir -p "$stow" "$dot/packages"
 
 # packages we do not manage on Fedora
 skip=(zsh gtk-3.0 gtk-4.0 fontconfig xsettingsd nwg-look nwg-displays
-      kwinrc nmrs user-dirs.dirs system)
+      kwinrc nmrs user-dirs.dirs system starship starship.toml)
 in_skip() {
     local item
     for item in "${skip[@]}"; do
